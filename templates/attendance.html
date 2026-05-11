@@ -1,0 +1,24 @@
+<!-- templates/attendance.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Attendance</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="box">
+
+<h2>Subject Wise Attendance</h2>
+
+{% for sub, per in student.attendance.items() %}
+<p>{{ sub }} : {{ per }}</p>
+{% endfor %}
+
+<a href="/dashboard">Back</a>
+
+</div>
+
+</body>
+</html>

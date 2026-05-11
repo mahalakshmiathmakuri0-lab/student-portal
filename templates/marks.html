@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Marks Report</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    margin:0;
+    padding:0;
+}
+
+.box{
+    width:90%;
+    max-width:1100px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 12px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    color:#333;
+    margin-bottom:20px;
+}
+
+p{
+    margin:8px 0;
+    font-size:16px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#4CAF50;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+tr:hover{
+    background:#eef;
+}
+
+.result-box{
+    margin-top:25px;
+    padding:15px;
+    background:#f7f7f7;
+    border-radius:10px;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 18px;
+    background:#2196F3;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.back-btn:hover{
+    background:#1976D2;
+}
+
+@media screen and (max-width:768px){
+    table{
+        font-size:13px;
+    }
+
+    th,td{
+        padding:8px;
+    }
+
+    h2{
+        font-size:22px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h2>{{ student.name }} - Marks Report</h2>
+
+<p><b>Roll No:</b> {{ student.roll }}</p>
+<p><b>Branch:</b> {{ student.branch }} | <b>Year:</b> {{ student.year }}</p>
+
+<table>
+
+<tr>
+<th>Subject</th>
+<th>Mid-1</th>
+<th>Mid-2</th>
+<th>Internal</th>
+<th>External</th>
+<th>Total</th>
+<th>Result</th>
+</tr>
+
+{% for row in student.marks_table %}
+
+<tr>
+<td>{{ row[0] }}</td>
+<td>{{ row[1] }}</td>
+<td>{{ row[2] }}</td>
+<td>{{ row[3] }}</td>
+<td>{{ row[4] }}</td>
+<td><b>{{ row[5] }}</b></td>
+
+{% if row[6] == "Pass" %}
+<td style="color:green;"><b>{{ row[6] }}</b></td>
+{% else %}
+<td style="color:red;"><b>{{ row[6] }}</b></td>
+{% endif %}
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="result-box">
+
+<h3>
+Semester Result :
+
+{% if result == "PASS" %}
+<span style="color:green;">{{ result }}</span>
+{% else %}
+<span style="color:red;">{{ result }}</span>
+{% endif %}
+
+</h3>
+
+<h3>Overall Percentage : {{ percentage }}</h3>
+
+{% if percentage|replace('%','')|int >= 90 %}
+<p style="color:green;"><b>Grade : O (Outstanding)</b></p>
+
+{% elif percentage|replace('%','')|int >= 80 %}
+<p style="color:green;"><b>Grade : A+</b></p>
+
+{% elif percentage|replace('%','')|int >= 70 %}
+<p style="color:orange;"><b>Grade : A</b></p>
+
+{% elif percentage|replace('%','')|int >= 60 %}
+<p style="color:blue;"><b>Grade : B</b></p>
+
+{% else %}
+<p style="color:red;"><b>Grade : C</b></p>
+{% endif %}
+
+</div>
+
+<a href="/dashboard" class="back-btn">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

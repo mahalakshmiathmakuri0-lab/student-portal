@@ -1,0 +1,25 @@
+<!-- templates/login.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+<h1>College Student Portal</h1>
+
+<form method="POST">
+<input type="text" name="username" placeholder="Enter Roll Number" required>
+<input type="password" name="password" placeholder="Enter Password" required>
+<button type="submit">Login</button>
+</form>
+
+<p>Example: 25nu1a0568 / 1234</p>
+
+</div>
+
+</body>
+</html>

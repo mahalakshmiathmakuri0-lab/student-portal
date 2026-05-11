@@ -1,0 +1,24 @@
+<!-- templates/fees.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fees Details</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="box">
+<h2>💰 Fees Details</h2>
+
+<p><b>Name:</b> {{ student.name }}</p>
+<p><b>Roll No:</b> {{ student.roll }}</p>
+<p><b>Total Fees:</b> ₹45,000</p>
+<p><b>Paid:</b> ₹35,000</p>
+<p><b>Due:</b> ₹10,000</p>
+
+<br>
+<a href="/dashboard">⬅ Back</a>
+</div>
+
+</body>
+</html>

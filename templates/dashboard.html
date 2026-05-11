@@ -1,0 +1,46 @@
+<!-- templates/dashboard.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="header">
+    <h1>Welcome {{ student.name }}</h1>
+    <p>{{ student.branch }} | {{ student.year }}</p>
+</div>
+
+<div class="cards">
+
+    <a href="/profile" class="card">👤 Profile</a>
+
+    <a href="/timetable" class="card">🕒 Time Table</a>
+
+    <a href="/attendance" class="card">📅 Attendance</a>
+
+    <a href="/marks" class="card">📘 Marks</a>
+
+    <a href="/results" class="card">🎓 Results</a>
+
+    <a href="/assignments" class="card">📝 Assignments</a>
+
+    <a href="/exam" class="card">📆 Exam Schedule</a>
+
+    <a href="/notifications" class="card">📌 Notifications</a>
+
+    <a href="/fees" class="card">💰 Fee Details</a>
+
+    <a href="/backlogs" class="card">📄 Backlogs</a>
+
+    <a href="/settings" class="card">⚙ Settings</a>
+
+    <a href="/logout" class="card logout">🚪 Logout</a>
+
+</div>
+
+</body>
+</html>
